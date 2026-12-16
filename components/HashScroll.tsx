@@ -6,6 +6,7 @@ import { useEffect } from "react";
 const norm = (p: string) => p.replace(/\/$/, "") || "/";
 const GAP = 24;
 let logoNav = false; // hash-less link to another page clicked: land at the very top of the new page
+let smoothNav = false; // hash link to another page clicked
 const CONTENT = "h1, h2, h3, p, li, form, img, details, summary";
 
 /** Same-page #anchors: the highest visible content of the section lands GAP below the header. Any user input (wheel, touch,
@@ -90,6 +91,8 @@ export default function HashScroll() {
         scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
         return;
       }
+      // Hash link to the home page from another page: arrive at the top, then glide to the section (no instant jump).
+      if (a && a.hash && !a.hasAttribute("data-book") && a.target !== "_blank" && a.origin === location.origin && norm(a.pathname) !== norm(location.pathname)) smoothNav = true;
       if (!a || a.hasAttribute("data-book") || a.target === "_blank" || !a.hash || a.origin !== location.origin || norm(a.pathname) !== norm(location.pathname)) return;
       id = a.hash.slice(1);
       if (!go(true)) return;
@@ -102,7 +105,11 @@ export default function HashScroll() {
     addEventListener("scroll", dropHash, { passive: true });
     if (location.hash) {
       id = location.hash.slice(1);
-      timer = setTimeout(() => go(false), 300);
+      if (smoothNav) {
+        smoothNav = false;
+        scrollTo({ top: 0, behavior: "instant" });
+        timer = setTimeout(() => go(true), 150);
+      } else timer = setTimeout(() => go(false), 300);
     }
     return () => {
       document.removeEventListener("click", onClick, true);
