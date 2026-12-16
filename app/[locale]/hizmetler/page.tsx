@@ -4,6 +4,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { form } from "@/content/form";
 import { services } from "@/content/services";
+import { ui } from "@/content/ui";
+import Breadcrumb from "@/components/Breadcrumb";
 import { isLocale, localePath, servicePath } from "@/lib/i18n";
 import { pageMeta } from "@/lib/seo";
 import Reveal from "@/components/ui/Reveal";
@@ -22,7 +24,8 @@ export default async function Page({ params }: PageProps<"/[locale]/hizmetler">)
   return (
     <>
       <div className="wrap pb-12 pt-[calc(6.5rem+3rem)] md:pb-20 md:pt-[calc(6.5rem+4.5rem)]">
-        <h1 className="mb-10 text-[clamp(2.25rem,5vw,4rem)] md:mb-14">{t.servicesTitle}</h1>
+        <Breadcrumb items={[{ label: "Dentilion", href: localePath(locale, "/") }, { label: ui[locale].crumbServices }]} />
+        <h1 className="mb-10 mt-5 text-[clamp(2.25rem,5vw,4rem)] md:mb-14">{t.servicesTitle}</h1>
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
           {services.map((s, i) => (
             <li key={s.id}>
