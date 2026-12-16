@@ -55,6 +55,27 @@ html {
   scroll-padding-top: 6rem; /* native fallback; HashScroll measures the real header */
 }
 
+/* everything clickable shows the pointer hand (Tailwind preflight leaves buttons on the arrow) */
+a[href],
+button,
+summary,
+select,
+label[for],
+[role="button"],
+[role="tab"],
+[role="option"],
+[role="switch"],
+input[type="checkbox"],
+input[type="radio"],
+input[type="submit"],
+.group:has(> input[type="checkbox"]) {
+  cursor: pointer;
+}
+button:disabled,
+[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
 body {
   background: var(--bg);
   color: var(--text);
