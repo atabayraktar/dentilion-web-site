@@ -20,7 +20,8 @@ const config = {
     trailingSlash: false,
     redirects,
     rewrites,
-    headers: [{ source: "**/opengraph-image", headers: [{ key: "Content-Type", value: "image/png" }] }, { source: "**/twitter-image", headers: [{ key: "Content-Type", value: "image/png" }] }, { source: "/_next/static/**", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] }],
+    // Pages revalidate on every load (a deploy must not be hidden behind a 1h cached page that points at old JS); hashed assets stay immutable (listed last so it wins).
+    headers: [{ source: "**", headers: [{ key: "Cache-Control", value: "public, max-age=0, must-revalidate" }] }, { source: "**/opengraph-image", headers: [{ key: "Content-Type", value: "image/png" }] }, { source: "**/twitter-image", headers: [{ key: "Content-Type", value: "image/png" }] }, { source: "/_next/static/**", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] }],
   },
 };
 writeFileSync("firebase.json", JSON.stringify(config, null, 2) + "\n");
