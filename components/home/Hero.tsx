@@ -22,9 +22,9 @@ const TILES = [
   },
   {
     href: "/#iletisim",
-    src: "/images/stock/clinic-room.webp",
+    src: "/images/clinic/reception.webp",
     label: { tr: "İletişim", en: "Contact", de: "Kontakt" },
-    alt: { tr: "Modern diş kliniği tedavi odası", en: "Modern dental clinic treatment room", de: "Moderner Behandlungsraum einer Zahnklinik" },
+    alt: { tr: "Dentilion resepsiyon", en: "Dentilion reception", de: "Dentilion Empfang" },
     sizes: "(min-width: 1280px) 60vw, (min-width: 1024px) 100vw, 150vw",
   },
 ] as const;

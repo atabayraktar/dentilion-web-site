@@ -9,7 +9,7 @@ export const serviceImages: Record<string, { body: [string, string]; hero?: stri
   cerrahi: { body: [s("surgery-tools"), s("syringe-tools")] },
   beyazlatma: { body: [s("whitening-tray"), s("smile-close")] },
   periodontoloji: { body: [s("toothbrushes"), s("tools-blue")] },
-  pedodonti: { body: [s("kids-brush"), s("clinic-room-blue")] },
+  pedodonti: { body: [s("kids-brush"), "/images/clinic/kids.webp"] },
   protez: { body: [s("dentures-cast"), s("implant-bridge")] },
   endodonti: { body: [s("tooth-model"), s("xray-tablet")] },
   restoratif: { body: [s("endo-tools"), s("instruments-cast")] },
@@ -83,4 +83,4 @@ export const detail: Localized<Detail> = {
     ctaText: "Lassen Sie uns nach einer Untersuchung gemeinsam die passenden Möglichkeiten besprechen.",
   },
 };
-export const faqImage = s("hero-chair");
+export const faqImage = "/images/clinic/room-blue.webp";

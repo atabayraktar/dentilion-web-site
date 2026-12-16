@@ -30,7 +30,7 @@ export default function HashScroll() {
         .map((e) => e.getBoundingClientRect())
         .filter((r) => r.width > 0 && r.height > 0)
         .map((r) => r.top);
-      return (tops.length ? Math.min(...tops) : el.getBoundingClientRect().top) + scrollY - headerBottom() - GAP;
+      return (tops.length ? Math.min(...tops) : el.getBoundingClientRect().top) + scrollY - headerBottom() - (el.id === "hakkimizda" ? GAP + 48 : GAP); // About opens a bit higher so the logo box has air above it
     };
 
     let id = "";

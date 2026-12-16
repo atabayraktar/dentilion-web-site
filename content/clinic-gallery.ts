@@ -1,15 +1,16 @@
 import type { Localized } from "./types";
 
-// PLACEHOLDER images (face-free stock) until the clinic's own photos arrive: [musteriye sor].
+// Real clinic photos (client-supplied). Lobby + waiting room were shot in the holiday season (tree, TV scene): swap when the clinic re-shoots.
+const c = (f: string) => `/images/clinic/${f}.webp`;
 export const clinicPhotos: { src: string; alt: Localized<string> }[] = [
-  { src: "/images/stock/clinic-room.webp", alt: { tr: "Muayenehane odası", en: "Clinic treatment room", de: "Behandlungsraum der Praxis" } },
-  { src: "/images/stock/dental-chair.webp", alt: { tr: "Diş hekimi koltuğu", en: "Dental chair", de: "Zahnarztstuhl" } },
-  { src: "/images/stock/clinic-room-blue.webp", alt: { tr: "Mavi tonlu tedavi odası", en: "Blue-toned treatment room", de: "Behandlungsraum in Blautönen" } },
-  { src: "/images/stock/hero-chair.webp", alt: { tr: "Tedavi koltuğu ve ünit", en: "Treatment chair and unit", de: "Behandlungsstuhl mit Einheit" } },
-  { src: "/images/stock/tools-blue.webp", alt: { tr: "Steril diş hekimliği aletleri", en: "Sterile dental instruments", de: "Sterile zahnärztliche Instrumente" } },
-  { src: "/images/stock/surgery-tools.webp", alt: { tr: "Cerrahi alet seti", en: "Surgical instrument set", de: "Chirurgisches Instrumentenset" } },
+  { src: c("reception"), alt: { tr: "Dentilion resepsiyon ve altın logo", en: "Dentilion reception with the gold logo", de: "Dentilion Empfang mit goldenem Logo" } },
+  { src: c("room-orange"), alt: { tr: "Turuncu tonlu muayene odası", en: "Orange-toned treatment room", de: "Behandlungsraum in Orangetönen" } },
+  { src: c("waiting"), alt: { tr: "Bekleme salonu", en: "Waiting area", de: "Wartebereich" } },
+  { src: c("room-blue"), alt: { tr: "Mavi tonlu muayene odası", en: "Blue-toned treatment room", de: "Behandlungsraum in Blautönen" } },
+  { src: c("kids"), alt: { tr: "Çocuk oyun odası", en: "Children's play room", de: "Kinderspielzimmer" } },
+  { src: c("lobby"), alt: { tr: "Giriş holü", en: "Entrance hall", de: "Eingangshalle" } },
+  { src: c("room-green"), alt: { tr: "Yeşil tonlu muayene odası", en: "Green-toned treatment room", de: "Behandlungsraum in Grüntönen" } },
 ];
-
 export const clinicGalleryUi: Localized<{ title: string; prev: string; next: string; close: string; open: string }> = {
   tr: { title: "Muayenehanemiz", prev: "Önceki fotoğraf", next: "Sonraki fotoğraf", close: "Kapat", open: "Fotoğrafı büyüt" },
   en: { title: "Our clinic", prev: "Previous photo", next: "Next photo", close: "Close", open: "Enlarge photo" },
