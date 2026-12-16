@@ -48,3 +48,8 @@ Network downloads from Unsplash/Pexels were denied by the permission classifier 
 kids-brush 16180688, clinic-room-blue 30902075, dentures-cast 7422519, implant-bridge 12712256, endo-tools 4269359, xray-tablet 4270367, instruments-cast 15771809, ortho-pliers 7787977, aligners-hands 28407748, aligners-hands-2 28407749, tools-blue 33359445, handpieces 6627668, syringe-tools 6502746, implant-closeup 6502340, dental-chair-bw 287237, bamboo-brushes 5478207, bamboo-brush-counter 4202922, smile-toothpaste 15694640, dental-chair 6812479, clinic-room 6812453 (all https://images.pexels.com/photos/<id>/pexels-photo-<id>.jpeg). Repeats: kids-brush (pedodonti card + blog 3), brush-glass (blog 1 + 3 pool limit avoided: blog1 only).
 
 ## v0.9b fixes: removed face/off-topic files (hero-clinic*, clinic-team, whitening-shade, smile-joy, treat-doc, kids-dentist, dentist-patient, tooth-pain, hygienist, surgery, clinic-teal-chair, magnifier-blue, dental-chair-bw, aligners-hands-2, smile-teeth-close). New Pexels: surgery-tools 4269371, botox-syringe 28407648, botox-vials 15688022.
+
+## Orthodontics page (faceless braces)
+| stock/ortho-braces-red.webp | 1800x1200 | Jaw model with colorful braces | https://images.pexels.com/photos/19328507/pexels-photo-19328507.jpeg (Pexels licence) |
+| stock/ortho-braces-pink.webp | 1800x2700 | Pink jaw model with braces | https://images.pexels.com/photos/6502309/pexels-photo-6502309.jpeg (Pexels licence) |
+| stock/ortho-elastics.webp | 1800x1200 | Box of orthodontic elastics | https://images.pexels.com/photos/6528856/pexels-photo-6528856.jpeg (Pexels licence) |

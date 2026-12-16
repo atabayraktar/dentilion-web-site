@@ -338,8 +338,8 @@ export const services: Service[] = [
         "Wird die kieferorthopädische Behandlung im passenden Alter begonnen, kann sie schneller, einfacher und kostengünstiger abgeschlossen werden.",
       ],
     },
-    image: "/images/stock/ortho-pliers.webp",
-    imageAlt: { tr: "Ortodontik tel pensleri", en: "Orthodontic wire pliers", de: "Kieferorthopädische Drahtzangen" },
+    image: "/images/stock/ortho-braces-red.webp",
+    imageAlt: { tr: "Renkli braketli diş teli modeli", en: "Jaw model with colorful orthodontic braces", de: "Kiefermodell mit bunten Zahnspangen-Brackets" },
   },
   {
     id: "seffaf-plak",

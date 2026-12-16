@@ -13,7 +13,7 @@ export const serviceImages: Record<string, { body: [string, string]; hero?: stri
   protez: { body: [s("dentures-cast"), s("implant-bridge")] },
   endodonti: { body: [s("tooth-model"), s("xray-tablet")] },
   restoratif: { body: [s("endo-tools"), s("instruments-cast")] },
-  ortodonti: { body: [s("ortho-pliers"), s("handpieces")] },
+  ortodonti: { body: [s("ortho-braces-pink"), s("ortho-elastics")] },
   "seffaf-plak": { body: [s("aligners-hands"), s("braces-model")] },
   botoks: { body: [s("botox-syringe"), s("botox-vials")] },
 };
