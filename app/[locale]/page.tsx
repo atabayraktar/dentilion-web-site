@@ -36,9 +36,9 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       <DesktopFx />
       <Hero locale={locale} />
       <ServicesList locale={locale} />
+      <AboutTeam locale={locale} />
       <Gallery locale={locale} />
       <BlogPreview locale={locale} />
-      <AboutTeam locale={locale} />
       <FaqSection locale={locale} />
       <ContactSection locale={locale} />
     </>

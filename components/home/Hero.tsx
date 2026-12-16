@@ -8,21 +8,24 @@ import { localePath, type Locale } from "@/lib/i18n";
 const TILES = [
   {
     href: "/#hizmetlerimiz",
-    src: "/images/stock/implant-crown.webp",
+    src: "/images/clinic/room-orange.webp",
+    pos: "50% 68%",
     label: { tr: "Hizmetlerimiz", en: "Our services", de: "Leistungen" },
-    alt: { tr: "Seramik diş kronu ve implant modeli", en: "Ceramic crown and implant model", de: "Keramikkrone und Implantatmodell" },
+    alt: { tr: "Dentilion muayene odası ve tedavi koltuğu", en: "Dentilion treatment room and dental chair", de: "Dentilion Behandlungsraum mit Behandlungsstuhl" },
     sizes: "(min-width: 1280px) 40vw, (min-width: 1280px) 60vw, (min-width: 1024px) 100vw, 150vw",
   },
   {
     href: "/#blog",
-    src: "/images/stock/bamboo-brush-counter.webp",
+    src: "/images/stock/xray-tablet.webp",
+    pos: "50% 50%",
     label: { tr: "Blog", en: "Blog", de: "Blog" },
-    alt: { tr: "Bambu diş fırçası ve diş macunu", en: "Bamboo toothbrush and toothpaste", de: "Bambus-Zahnbürste und Zahnpasta" },
+    alt: { tr: "Tablette panoramik diş röntgeni", en: "Panoramic dental X-ray on a tablet", de: "Zahnärztliches Panoramaröntgenbild auf einem Tablet" },
     sizes: "(min-width: 1280px) 40vw, (min-width: 1280px) 60vw, (min-width: 1024px) 100vw, 150vw",
   },
   {
     href: "/#iletisim",
     src: "/images/clinic/reception.webp",
+    pos: "50% 50%",
     label: { tr: "İletişim", en: "Contact", de: "Kontakt" },
     alt: { tr: "Dentilion resepsiyon", en: "Dentilion reception", de: "Dentilion Empfang" },
     sizes: "(min-width: 1280px) 60vw, (min-width: 1024px) 100vw, 150vw",
@@ -46,7 +49,7 @@ export default function Hero({ locale }: { locale: Locale }) {
           {TILES.map((t, i) => (
             <li key={t.href} className={i === 2 ? "col-span-2" : undefined} style={{ "--i": i } as React.CSSProperties}>
               <Link href={localePath(locale, t.href)} className="hero-tile group">
-                <Image src={t.src} alt={t.alt[locale]} fill quality={85} priority={i === 0} sizes={t.sizes} className="object-cover" />
+                <Image src={t.src} alt={t.alt[locale]} fill quality={85} priority={i === 0} sizes={t.sizes} className="object-cover" style={{ objectPosition: t.pos }} />
                 <span className="hero-tile-cap">
                   {t.label[locale]}
                   <ArrowCircle />

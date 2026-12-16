@@ -18,7 +18,7 @@ export { default as ContactSection } from "./ContactSection";
 export function Gallery({ locale }: { locale: Locale }) {
   const t = form[locale];
   return (
-    <Section className="bg-surface">
+    <Section>
       <Reveal>
         <h2 className="text-[clamp(2rem,4.5vw,3.5rem)]">{t.galleryTitle}</h2>
         <p className="sr-only">{t.galleryNote}</p>
@@ -61,7 +61,7 @@ export function FaqSection({ locale }: { locale: Locale }) {
 export function BlogPreview({ locale }: { locale: Locale }) {
   const t = form[locale];
   return (
-    <Section id="blog">
+    <Section id="blog" className="bg-surface [&_a.group]:bg-bg">
       <h2 className="text-[clamp(2rem,4.5vw,3.5rem)]">{t.blogTitle}</h2>
       <div className="mt-10">
         <Swiper label={t.blogTitle} className="md:grid-cols-3 md:gap-6" items={posts.map((p) => <PostCard key={p.slug} post={p} locale={locale} />)} />
