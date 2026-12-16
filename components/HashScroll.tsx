@@ -97,6 +97,7 @@ export default function HashScroll() {
       if (a && a.hash && !a.hasAttribute("data-book") && a.target !== "_blank" && a.origin === location.origin && norm(a.pathname) !== norm(location.pathname)) {
         e.preventDefault();
         smoothNav = a.hash;
+        try { sessionStorage.setItem("hs-pending", `${Date.now()}|${a.hash}`); } catch {} // survives a full page load (static hosting falls back to one)
         router.push(a.pathname + a.search);
         return;
       }
@@ -110,9 +111,16 @@ export default function HashScroll() {
     document.addEventListener("click", onClick, true);
     input.forEach((t) => addEventListener(t, cancel, { passive: true, capture: true }));
     addEventListener("scroll", dropHash, { passive: true });
-    if (smoothNav) {
-      const h = smoothNav;
-      smoothNav = "";
+    let stored = "";
+    try {
+      const [ts, h] = (sessionStorage.getItem("hs-pending") ?? "").split("|");
+      sessionStorage.removeItem("hs-pending");
+      if (h && Date.now() - Number(ts) < 8000) stored = h;
+    } catch {}
+    const pending = smoothNav || stored;
+    smoothNav = "";
+    if (pending && target(pending.slice(1))) {
+      const h = pending;
       id = h.slice(1);
       history.replaceState(history.state, "", location.pathname + location.search + h);
       timer = setTimeout(() => go(true), 250);
