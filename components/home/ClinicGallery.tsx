@@ -50,7 +50,25 @@ export default function ClinicGallery({ locale }: { locale: Locale }) {
       >
         <div className="relative h-full w-full px-4 py-16 md:px-28" onClick={(e) => e.target === e.currentTarget && close()}>
           <div className="relative h-full w-full" onClick={(e) => e.target === e.currentTarget && close()}>
-            <Image src={photo.src} alt={photo.alt[locale]} fill quality={85} sizes="100vw" className="rounded-ui object-contain" />
+            <Image
+              src={photo.src}
+              alt={photo.alt[locale]}
+              fill
+              quality={85}
+              sizes="100vw"
+              className="rounded-ui object-contain"
+              onClick={(e) => {
+                // the <img> fills the whole box (object-contain leaves empty margins inside it): only a click on the drawn photo keeps the lightbox open
+                const im = e.currentTarget;
+                const r = im.getBoundingClientRect();
+                const k = Math.min(r.width / im.naturalWidth, r.height / im.naturalHeight);
+                const w = im.naturalWidth * k;
+                const h = im.naturalHeight * k;
+                const x = e.clientX - (r.left + (r.width - w) / 2);
+                const y = e.clientY - (r.top + (r.height - h) / 2);
+                if (x < 0 || y < 0 || x > w || y > h) close();
+              }}
+            />
           </div>
           <button type="button" onClick={close} aria-label={u.close} className="icon-btn icon-hover absolute right-4 top-4 bg-black/40 text-white md:right-6 md:top-6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" aria-hidden><path d="M6 6l12 12M18 6L6 18" /></svg></button>
           <button type="button" onClick={() => step(-1)} aria-label={u.prev} className="icon-btn icon-hover absolute left-3 top-1/2 -translate-y-1/2 bg-black/40 text-white md:left-6"><ArrowIcon className="rotate-180" /></button>
