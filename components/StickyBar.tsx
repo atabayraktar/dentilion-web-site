@@ -72,7 +72,7 @@ export default function StickyBar({ locale }: { locale: Locale }) {
         aria-hidden={!nearEnd}
       >
         <span aria-hidden className="absolute inset-0 rounded-ui motion-safe:animate-[wa-pulse_2.2s_ease-out_infinite]" />
-        <WhatsAppIcon fill="#fff" className="relative" />
+        <WhatsAppIcon fill="#fff" width={28} height={28} className="relative shrink-0" />
       </a>
     </div>
   );

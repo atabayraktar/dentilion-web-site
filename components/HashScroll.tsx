@@ -48,11 +48,25 @@ export default function HashScroll() {
       scrollTo({ top: top(el), behavior: smooth && !reduce ? "smooth" : "instant" });
       clearTimeout(timer);
       // One correction for late layout shifts (images, fonts), then we are done for good.
-      timer = setTimeout(() => {
+      // For smooth scrolls wait until the scroll has actually stopped (long distances take > 1s), then correct gently.
+      const finish = () => {
         const t = target(id);
-        if (auto && t && Math.abs(top(t) - scrollY) > 2) scrollTo({ top: top(t), behavior: "instant" });
-        timer = setTimeout(() => (auto = false), 200);
-      }, smooth ? 1200 : 600);
+        if (auto && t && Math.abs(top(t) - scrollY) > 2) scrollTo({ top: top(t), behavior: smooth && !reduce ? "smooth" : "instant" });
+        timer = setTimeout(() => (auto = false), smooth ? 700 : 200);
+      };
+      if (smooth && !reduce) {
+        let last = scrollY;
+        let still = 0;
+        const t0 = performance.now();
+        const poll = () => {
+          if (!auto) return;
+          still = Math.abs(scrollY - last) < 1 ? still + 1 : 0;
+          last = scrollY;
+          if (still >= 6 || performance.now() - t0 > 5000) finish();
+          else requestAnimationFrame(poll);
+        };
+        requestAnimationFrame(poll);
+      } else timer = setTimeout(finish, 600);
       return true;
     };
     const dropHash = () => {
