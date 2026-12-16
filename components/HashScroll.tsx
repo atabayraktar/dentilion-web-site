@@ -1,12 +1,12 @@
 "use client";
 
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect } from "react";
 
 const norm = (p: string) => p.replace(/\/$/, "") || "/";
 const GAP = 24;
 let logoNav = false; // hash-less link to another page clicked: land at the very top of the new page
-let smoothNav = false; // hash link to another page clicked
+let smoothNav = ""; // hash of a link to another page, pending until that page is shown
 const CONTENT = "h1, h2, h3, p, li, form, img, details, summary";
 
 /** Same-page #anchors: the highest visible content of the section lands GAP below the header. Any user input (wheel, touch,
@@ -14,6 +14,7 @@ const CONTENT = "h1, h2, h3, p, li, form, img, details, summary";
  * (replaceState, no history entry), so nothing can pull the page back. Repeat clicks still scroll. */
 export default function HashScroll() {
   const pathname = usePathname();
+  const router = useRouter();
 
   useEffect(() => {
     if (logoNav) {
@@ -92,7 +93,13 @@ export default function HashScroll() {
         return;
       }
       // Hash link to the home page from another page: arrive at the top, then glide to the section (no instant jump).
-      if (a && a.hash && !a.hasAttribute("data-book") && a.target !== "_blank" && a.origin === location.origin && norm(a.pathname) !== norm(location.pathname)) smoothNav = true;
+      // We navigate without the hash (so Next does not jump to the section), then glide there once the page is up.
+      if (a && a.hash && !a.hasAttribute("data-book") && a.target !== "_blank" && a.origin === location.origin && norm(a.pathname) !== norm(location.pathname)) {
+        e.preventDefault();
+        smoothNav = a.hash;
+        router.push(a.pathname + a.search);
+        return;
+      }
       if (!a || a.hasAttribute("data-book") || a.target === "_blank" || !a.hash || a.origin !== location.origin || norm(a.pathname) !== norm(location.pathname)) return;
       id = a.hash.slice(1);
       if (!go(true)) return;
@@ -103,13 +110,15 @@ export default function HashScroll() {
     document.addEventListener("click", onClick, true);
     input.forEach((t) => addEventListener(t, cancel, { passive: true, capture: true }));
     addEventListener("scroll", dropHash, { passive: true });
-    if (location.hash) {
+    if (smoothNav) {
+      const h = smoothNav;
+      smoothNav = "";
+      id = h.slice(1);
+      history.replaceState(history.state, "", location.pathname + location.search + h);
+      timer = setTimeout(() => go(true), 250);
+    } else if (location.hash) {
       id = location.hash.slice(1);
-      if (smoothNav) {
-        smoothNav = false;
-        scrollTo({ top: 0, behavior: "instant" });
-        timer = setTimeout(() => go(true), 150);
-      } else timer = setTimeout(() => go(false), 300);
+      timer = setTimeout(() => go(false), 300);
     }
     return () => {
       document.removeEventListener("click", onClick, true);

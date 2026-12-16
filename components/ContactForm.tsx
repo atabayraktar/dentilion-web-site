@@ -13,7 +13,7 @@ type Errors = Partial<Record<"name" | "phone" | "consent", string>>;
 const field =
   "mt-2 block w-full rounded-ui border border-text/30 bg-transparent px-4 py-3 text-text transition-colors duration-200 hover:border-accent/70 focus:border-accent";
 
-export default function ContactForm({ locale }: { locale: Locale }) {
+export default function ContactForm({ locale, compact = false }: { locale: Locale; compact?: boolean }) {
   const t = contact[locale];
   const [v, setV] = useState({ name: "", phone: "", service: "", message: "" });
   const [consent, setConsent] = useState(false);
@@ -45,8 +45,8 @@ export default function ContactForm({ locale }: { locale: Locale }) {
   const aria = (k: keyof Errors) => ({ "aria-invalid": !!errors[k], "aria-describedby": errors[k] ? `e-${k}` : undefined });
 
   return (
-    <form onSubmit={submit} noValidate className="flex h-full flex-col gap-5 rounded-ui border border-line bg-bg p-[clamp(1.25rem,3vw,2.5rem)]">
-      <h3 className="text-3xl">{t.formTitle}</h3>
+    <form onSubmit={submit} noValidate className={`flex h-full flex-col rounded-ui border border-line bg-bg ${compact ? "min-h-0 gap-3 p-5 md:p-7 [&_input:not([type=checkbox])]:py-2.5" : "gap-5 p-[clamp(1.25rem,3vw,2.5rem)]"}`}>
+      <h3 className={compact ? "pr-12 text-2xl" : "text-3xl"}>{t.formTitle}</h3>
       <label className="block">
         {t.name} *
         <input value={v.name} onChange={set("name")} autoComplete="name" className={field} {...aria("name")} />
@@ -60,7 +60,7 @@ export default function ContactForm({ locale }: { locale: Locale }) {
       <Select label={t.service} placeholder={t.anyService} options={services.map((s) => s.title[locale])} value={v.service} onChange={(s) => setV((x) => ({ ...x, service: s }))} />
       <label className="flex min-h-0 flex-1 flex-col">
         {t.message} <span className="text-sm text-muted">({t.optional})</span>
-        <textarea value={v.message} onChange={set("message")} rows={3} maxLength={300} className={`${field} min-h-24 flex-1 resize-none`} />
+        <textarea value={v.message} onChange={set("message")} rows={3} maxLength={300} className={`${field} ${compact ? "min-h-12" : "min-h-24"} flex-1 resize-none`} />
       </label>
       <div>
         <label className="group flex min-h-11 cursor-pointer items-start gap-3 text-sm text-muted">
