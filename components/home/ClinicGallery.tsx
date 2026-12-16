@@ -35,7 +35,7 @@ export default function ClinicGallery({ locale }: { locale: Locale }) {
         {clinicPhotos.map((p, i) => (
           <li key={p.src} className="w-[82%] shrink-0 snap-start sm:w-[46%] lg:w-[31.5%]">
             <button type="button" onClick={() => open(i)} aria-label={`${u.open}: ${p.alt[locale]}`} className="group relative block aspect-[4/3] w-full overflow-hidden rounded-ui">
-              <Image src={p.src} alt={p.alt[locale]} fill quality={80} sizes="(min-width:1024px) 40vw, 90vw" className="object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none" />
+              <Image src={p.src} alt={p.alt[locale]} fill quality={75} sizes="(min-width:1024px) 40vw, 90vw" className="object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none" />
             </button>
           </li>
         ))}
