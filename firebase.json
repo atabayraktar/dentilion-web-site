@@ -183,6 +183,286 @@
         "source": "/de/botoks-tedavisi",
         "destination": "/de/hizmetler/botoks-tedavisi",
         "type": 301
+      },
+      {
+        "source": "/hizmet/implant-tedavisi",
+        "destination": "/hizmetler/implant-tedavisi",
+        "type": 301
+      },
+      {
+        "source": "/hizmet/agiz-dis-cene-cerrahisi",
+        "destination": "/hizmetler/agiz-dis-cene-cerrahisi",
+        "type": 301
+      },
+      {
+        "source": "/hizmet/dis-beyazlatma",
+        "destination": "/hizmetler/dis-beyazlatma",
+        "type": 301
+      },
+      {
+        "source": "/hizmet/periodontoloji-dis-eti-hastaliklari",
+        "destination": "/hizmetler/periodontoloji-dis-eti-hastaliklari",
+        "type": 301
+      },
+      {
+        "source": "/hizmet/cocuk-dis-hekimligi",
+        "destination": "/hizmetler/cocuk-dis-hekimligi",
+        "type": 301
+      },
+      {
+        "source": "/hizmet/protez-tedavileri",
+        "destination": "/hizmetler/protez-tedavileri",
+        "type": 301
+      },
+      {
+        "source": "/hizmet/endodonti-kok-kanal-tedavisi",
+        "destination": "/hizmetler/endodonti-kok-kanal-tedavisi",
+        "type": 301
+      },
+      {
+        "source": "/hizmet/restoratif-dis-tedavisi",
+        "destination": "/hizmetler/restoratif-dis-tedavisi",
+        "type": 301
+      },
+      {
+        "source": "/hizmet/ortodonti-tel-tedavisi",
+        "destination": "/hizmetler/ortodonti-tel-tedavisi",
+        "type": 301
+      },
+      {
+        "source": "/hizmet/seffaf-plak-tedavisi",
+        "destination": "/hizmetler/seffaf-plak-tedavisi",
+        "type": 301
+      },
+      {
+        "source": "/hizmet/botoks-tedavisi",
+        "destination": "/hizmetler/botoks-tedavisi",
+        "type": 301
+      },
+      {
+        "source": "/agiz-dis-ve-cene-cerrahisi",
+        "destination": "/hizmetler/agiz-dis-cene-cerrahisi",
+        "type": 301
+      },
+      {
+        "source": "/hizmet/agiz-dis-ve-cene-cerrahisi",
+        "destination": "/hizmetler/agiz-dis-cene-cerrahisi",
+        "type": 301
+      },
+      {
+        "source": "/seffaf-plak-tedavisi-telsiz-ortodonti",
+        "destination": "/hizmetler/seffaf-plak-tedavisi",
+        "type": 301
+      },
+      {
+        "source": "/hizmet/seffaf-plak-tedavisi-telsiz-ortodonti",
+        "destination": "/hizmetler/seffaf-plak-tedavisi",
+        "type": 301
+      },
+      {
+        "source": "/botoks",
+        "destination": "/hizmetler/botoks-tedavisi",
+        "type": 301
+      },
+      {
+        "source": "/hizmet/botoks",
+        "destination": "/hizmetler/botoks-tedavisi",
+        "type": 301
+      },
+      {
+        "source": "/en/implant-treatment",
+        "destination": "/en/hizmetler/implant-tedavisi",
+        "type": 301
+      },
+      {
+        "source": "/en/hizmet/implant-treatment",
+        "destination": "/en/hizmetler/implant-tedavisi",
+        "type": 301
+      },
+      {
+        "source": "/en/oral-and-maxillofacial-surgery",
+        "destination": "/en/hizmetler/agiz-dis-cene-cerrahisi",
+        "type": 301
+      },
+      {
+        "source": "/en/hizmet/oral-and-maxillofacial-surgery",
+        "destination": "/en/hizmetler/agiz-dis-cene-cerrahisi",
+        "type": 301
+      },
+      {
+        "source": "/en/teeth-whitening",
+        "destination": "/en/hizmetler/dis-beyazlatma",
+        "type": 301
+      },
+      {
+        "source": "/en/hizmet/teeth-whitening",
+        "destination": "/en/hizmetler/dis-beyazlatma",
+        "type": 301
+      },
+      {
+        "source": "/en/periodontology-gum-diseases",
+        "destination": "/en/hizmetler/periodontoloji-dis-eti-hastaliklari",
+        "type": 301
+      },
+      {
+        "source": "/en/hizmet/periodontology-gum-diseases",
+        "destination": "/en/hizmetler/periodontoloji-dis-eti-hastaliklari",
+        "type": 301
+      },
+      {
+        "source": "/en/pediatric-dentistry",
+        "destination": "/en/hizmetler/cocuk-dis-hekimligi",
+        "type": 301
+      },
+      {
+        "source": "/en/hizmet/pediatric-dentistry",
+        "destination": "/en/hizmetler/cocuk-dis-hekimligi",
+        "type": 301
+      },
+      {
+        "source": "/en/prosthetic-treatments",
+        "destination": "/en/hizmetler/protez-tedavileri",
+        "type": 301
+      },
+      {
+        "source": "/en/hizmet/prosthetic-treatments",
+        "destination": "/en/hizmetler/protez-tedavileri",
+        "type": 301
+      },
+      {
+        "source": "/en/endodontics-root-canal-treatment",
+        "destination": "/en/hizmetler/endodonti-kok-kanal-tedavisi",
+        "type": 301
+      },
+      {
+        "source": "/en/hizmet/endodontics-root-canal-treatment",
+        "destination": "/en/hizmetler/endodonti-kok-kanal-tedavisi",
+        "type": 301
+      },
+      {
+        "source": "/en/restorative-dentistry",
+        "destination": "/en/hizmetler/restoratif-dis-tedavisi",
+        "type": 301
+      },
+      {
+        "source": "/en/hizmet/restorative-dentistry",
+        "destination": "/en/hizmetler/restoratif-dis-tedavisi",
+        "type": 301
+      },
+      {
+        "source": "/en/orthodontics-braces-treatment",
+        "destination": "/en/hizmetler/ortodonti-tel-tedavisi",
+        "type": 301
+      },
+      {
+        "source": "/en/hizmet/orthodontics-braces-treatment",
+        "destination": "/en/hizmetler/ortodonti-tel-tedavisi",
+        "type": 301
+      },
+      {
+        "source": "/en/braces-treatment",
+        "destination": "/en/hizmetler/ortodonti-tel-tedavisi",
+        "type": 301
+      },
+      {
+        "source": "/en/hizmet/braces-treatment",
+        "destination": "/en/hizmetler/ortodonti-tel-tedavisi",
+        "type": 301
+      },
+      {
+        "source": "/en/transparent-plaque-treatment",
+        "destination": "/en/hizmetler/seffaf-plak-tedavisi",
+        "type": 301
+      },
+      {
+        "source": "/en/hizmet/transparent-plaque-treatment",
+        "destination": "/en/hizmetler/seffaf-plak-tedavisi",
+        "type": 301
+      },
+      {
+        "source": "/en/transparent-plaque-treatment-wireless-orthodontics",
+        "destination": "/en/hizmetler/seffaf-plak-tedavisi",
+        "type": 301
+      },
+      {
+        "source": "/en/hizmet/transparent-plaque-treatment-wireless-orthodontics",
+        "destination": "/en/hizmetler/seffaf-plak-tedavisi",
+        "type": 301
+      },
+      {
+        "source": "/en/botox-treatment",
+        "destination": "/en/hizmetler/botoks-tedavisi",
+        "type": 301
+      },
+      {
+        "source": "/en/hizmet/botox-treatment",
+        "destination": "/en/hizmetler/botoks-tedavisi",
+        "type": 301
+      },
+      {
+        "source": "/hakkimizda",
+        "destination": "/#hakkimizda",
+        "type": 301
+      },
+      {
+        "source": "/iletisim",
+        "destination": "/#iletisim",
+        "type": 301
+      },
+      {
+        "source": "/sikca-sorulan-sorular",
+        "destination": "/#sss",
+        "type": 301
+      },
+      {
+        "source": "/category/dis-teli-tedavisi",
+        "destination": "/hizmetler/ortodonti-tel-tedavisi",
+        "type": 301
+      },
+      {
+        "source": "/author/**",
+        "destination": "/blog",
+        "type": 301
+      },
+      {
+        "source": "/en/homepage",
+        "destination": "/en",
+        "type": 301
+      },
+      {
+        "source": "/en/about-us",
+        "destination": "/en#hakkimizda",
+        "type": 301
+      },
+      {
+        "source": "/en/contact-us",
+        "destination": "/en#iletisim",
+        "type": 301
+      },
+      {
+        "source": "/en/frequently-asked-questions",
+        "destination": "/en#sss",
+        "type": 301
+      },
+      {
+        "source": "/en/services",
+        "destination": "/en/hizmetler",
+        "type": 301
+      },
+      {
+        "source": "/en/blog-en",
+        "destination": "/en/blog",
+        "type": 301
+      },
+      {
+        "source": "/en/author/**",
+        "destination": "/en/blog",
+        "type": 301
+      },
+      {
+        "source": "/en/privacy-policy",
+        "destination": "/en",
+        "type": 301
       }
     ],
     "rewrites": [
