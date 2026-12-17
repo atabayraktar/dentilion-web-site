@@ -474,7 +474,7 @@ h3 {
 .hero-tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(8 16 60 / 0.88), rgb(8 16 60 / 0.5) 38%, transparent 70%); }
 .hero-tile-cap {
   position: absolute; z-index: 1; left: 1rem; bottom: 0.875rem; right: 0.875rem;
-  display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; font-weight: 600; color: #fff;
+  display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; font-size: 0.8125rem; line-height: 1.2; font-weight: 600; color: #fff;
 }
 .hero-tile:hover img, .hero-tile:focus-visible img { transform: scale(1.04); }
 @media (prefers-reduced-motion: no-preference) {
@@ -492,7 +492,7 @@ h3 {
 :root { --grad-brand: linear-gradient(135deg, var(--aqua), var(--accent)); }
 .grad-brand { background: var(--grad-brand) no-repeat 0 0 / 100% 100%; }
 .grad-brand-text { background-image: var(--grad-brand); -webkit-background-clip: text; background-clip: text; color: transparent; }
-@media (min-width: 640px) { .hero-tile-cap { flex-direction: row; align-items: center; justify-content: space-between; } }
+@media (min-width: 640px) { .hero-tile-cap { font-size: 1rem; } }
 
 /* layout (A) */
 .sticky-bar { transition: opacity 0.3s, visibility 0.3s; }
@@ -510,4 +510,5 @@ html { overflow-y: scroll; } /* scrollbar always visible; scroll blocked while d
 .swiper-dot::after { content: ""; position: absolute; left: 0.625rem; right: 0.625rem; top: 50%; height: 0.375rem; margin-top: -0.1875rem; border-radius: 2px; background: var(--line); transition: background-color .3s, left .3s, right .3s; }
 .swiper-dot[aria-current="true"]::after { background: var(--accent); left: 0.375rem; right: 0.375rem; }
 @media (prefers-reduced-motion: reduce) { .swiper-dot::after { transition: none; } }
-@media (max-height: 500px) and (orientation: landscape) { .team-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-height: 500px) and (orientation: landscape) { .team-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .team-grid > li { grid-column: auto; } }
+@media (max-height: 500px) and (orientation: landscape) { .team-grid-compact { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

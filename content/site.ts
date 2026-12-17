@@ -10,7 +10,7 @@ export const site = {
   doctor: "Dt. Çağlar Gürbüz",
   phone: { display: "0286 512 17 17", tel: "+902865121717" },
   whatsapp: "905330520017",
-  whatsappDisplay: "0 533 052 00 17",
+  whatsappDisplay: "0533 052 00 17",
   email: "dentilion.klinik@gmail.com",
   instagram: "https://www.instagram.com/dentilioncanakkale/",
   address: {
@@ -18,7 +18,7 @@ export const site = {
     full: "Esenler Mahallesi Ahmet Piriştina Caddesi Kutluay Store A Blok No:22/1, Çanakkale",
   },
   mapUrl: "https://maps.app.goo.gl/w3nRJn4DbU6Gs3C8A",
-  mapEmbed: "https://www.google.com/maps?q=40.1641367,26.4265705&z=17&hl=tr&output=embed",
+  mapCenter: [40.1641367, 26.4265705] as const,
   timezone: "Europe/Istanbul",
   /** days: 0 = Sunday ... 6 = Saturday */
   hours: [

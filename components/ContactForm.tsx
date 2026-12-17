@@ -74,7 +74,7 @@ export default function ContactForm({ locale, compact = false }: { locale: Local
         </label>
         {err("consent")}
       </div>
-      <button type="submit" className="btn btn-primary self-start">
+      <button type="submit" className="btn btn-primary w-full justify-center sm:w-auto sm:self-start">
         <WhatsAppIcon width={22} height={22} fill="currentColor" aria-hidden />
         {t.submit}
         <ArrowIcon width={18} height={18} />

@@ -37,7 +37,7 @@ export default function Hero({ locale }: { locale: Locale }) {
   return (
     <section data-hero className="hero relative isolate overflow-hidden">
       <svg aria-hidden viewBox="0 0 48 56" fill="none" stroke="currentColor" strokeWidth={0.5} strokeLinejoin="round" className="hero-tooth"><path pathLength={1} d="M24 9c-4-4-14-4-16 6-1 8 4 12 5 20 .7 6 2 14 5 14 3 0 3-10 6-10s3 10 6 10c3 0 4.3-8 5-14 1-8 6-12 5-20-2-10-12-10-16-6Z" /></svg>
-      <div className="wrap grid min-h-svh items-center gap-10 pb-16 pt-28 lg:gap-12 lg:pt-32 lg:landscape:grid-cols-12 lg:portrait:min-h-0">
+      <div className="wrap grid items-center gap-6 pb-16 md:gap-10 lg:landscape:min-h-svh pt-28 lg:gap-12 lg:pt-32 lg:landscape:grid-cols-12 lg:portrait:min-h-0">
         <div className="hero-copy lg:landscape:col-span-6">
           <h1 className="hero-title"><span className="hero-title-grad">{c.title}</span></h1>
           <p className="mt-6 max-w-[44ch] text-muted md:text-lg">{c.text}</p>
@@ -45,7 +45,7 @@ export default function Hero({ locale }: { locale: Locale }) {
             <Quiz locale={locale} />
           </div>
         </div>
-        <ul className="hero-tiles lg:landscape:col-span-6">
+        <ul className="hero-tiles order-first lg:landscape:order-none lg:landscape:col-span-6">
           {TILES.map((t, i) => (
             <li key={t.href} className={i === 2 ? "col-span-2" : undefined} style={{ "--i": i } as React.CSSProperties}>
               <Link href={localePath(locale, t.href)} className="hero-tile group">

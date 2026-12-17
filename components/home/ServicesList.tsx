@@ -96,7 +96,7 @@ export default function ServicesList({ locale }: { locale: Locale }) {
           </ul>
           <Link
             href={localePath(locale, "/hizmetler")}
-            className="btn btn-primary mt-10"
+            className="btn btn-primary mt-4 w-full justify-center md:mt-10 md:w-auto"
           >
             {t.allServices}
             <ArrowIcon width={18} height={18} />
