@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import LanguageSwitcher from "./LanguageSwitcher";
 import ThemeToggle from "./ThemeToggle";
 import { localePath, type Locale } from "@/lib/i18n";
@@ -14,13 +14,34 @@ type Props = {
 
 export default function MobileMenu({ locale, items, t }: Props) {
   const [open, setOpen] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
+  const button = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     document.body.toggleAttribute("data-menu-open", open);
     return () => document.body.removeAttribute("data-menu-open");
   }, [open]);
+  useEffect(() => {
+    if (!open) return;
+    // pointerdown, not click: iOS Safari fires no click on non-interactive elements.
+    const onPointer = (e: PointerEvent) => {
+      if (!root.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      button.current?.focus();
+    };
+    document.addEventListener("pointerdown", onPointer);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onPointer);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
   return (
-    <div className="lg:hidden">
+    <div ref={root} className="lg:hidden">
       <button
+        ref={button}
         type="button"
         aria-expanded={open}
         aria-controls="mobile-menu"
@@ -29,8 +50,8 @@ export default function MobileMenu({ locale, items, t }: Props) {
         className="grid h-11 w-11 place-items-center rounded-ui border border-line"
       >
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" aria-hidden>
-          <path d="M4 8h16" style={{ transformOrigin: "12px 12px", transform: open ? "translateY(4px) rotate(45deg)" : "none", transition: "transform 300ms" }} />
-          <path d="M4 16h16" style={{ transformOrigin: "12px 12px", transform: open ? "translateY(-4px) rotate(-45deg)" : "none", transition: "transform 300ms" }} />
+          <path d="M4 8h16" style={{ transformOrigin: "12px 8px", transform: open ? "translateY(4px) rotate(45deg)" : "none", transition: "transform 300ms" }} />
+          <path d="M4 16h16" style={{ transformOrigin: "12px 16px", transform: open ? "translateY(-4px) rotate(-45deg)" : "none", transition: "transform 300ms" }} />
         </svg>
       </button>
       <div
