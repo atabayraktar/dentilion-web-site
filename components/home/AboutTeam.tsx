@@ -32,7 +32,7 @@ function TeamGrid({ list, locale, compact = false }: { list: Member[]; locale: L
               <div className={compact ? "px-1 pb-2 pt-3" : i === 0 ? "px-2 pb-3 pt-5" : "px-1 pb-2 pt-3 md:px-2 md:pb-3 md:pt-5"}>
                 <h4 className={compact ? "text-base leading-tight" : i === 0 ? "text-xl leading-tight" : "text-base leading-tight md:text-xl"}>{m.name}</h4>
                 <p className={`mt-1 text-accent ${compact ? "text-xs" : i === 0 ? "text-sm" : "text-xs md:text-sm"}`}>{m.role[locale]}</p>
-                {m.bio && <p className="mt-4 text-muted">{m.bio[locale]}</p>}
+                {m.bio && <p className={`text-muted ${i === 0 ? "mt-4" : "mt-2 max-md:text-xs max-md:leading-snug md:mt-4"}`}>{m.bio[locale]}</p>}
               </div>
             </article>
           </Reveal>
