@@ -29,6 +29,7 @@ export default function HashScroll() {
     const top = (el: HTMLElement) => {
       const sel = matchMedia("(max-width: 767px)").matches ? `${CONTENT}, [data-hash-top]` : CONTENT; // marker only where it stacks above the heading
       const tops = [...el.querySelectorAll(sel)]
+        .filter((e) => !e.closest("[aria-hidden='true']")) // decorative layers (map tiles) can overflow above the heading
         .map((e) => e.getBoundingClientRect())
         .filter((r) => r.width > 0 && r.height > 0)
         .map((r) => r.top);
