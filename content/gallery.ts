@@ -1,4 +1,4 @@
-// Pairs copied 1:1 from the old site's homepage portfolio ("Profesyonel Dokunuşla Mükemmel Sonuçlar"). EN/DE titles are ours.
+// Real patient photos from the clinic's Instagram (@dentilioncanakkale): posts DgsHHFIDTef, DgkX2S2RVaa, Dgu2yEHjeyV.
 import type { Localized } from "./types";
 
 export const beforeAfterLabels: Localized<{ before: string; after: string; slider: string }> = {
@@ -11,7 +11,7 @@ export type Pair = { id: string; before: string; after: string; title: Localized
 
 const dir = "/images/before-after";
 export const pairs: Pair[] = [
-  { id: "braces", before: `${dir}/without_braces@2x.webp`, after: `${dir}/with_braces@2x.webp`, title: { tr: "Diş Teli Tedavisi", en: "Braces treatment", de: "Zahnspangenbehandlung" } },
-  { id: "implant", before: `${dir}/implant_oncesi@2x.webp`, after: `${dir}/implant_sonrasi@2x.webp`, title: { tr: "İmplant Tedavisi", en: "Implant treatment", de: "Implantatbehandlung" } },
-  { id: "caries", before: `${dir}/curuk_oncesi@2x.webp`, after: `${dir}/implant_sonrasi@2x.webp`, title: { tr: "Çürük Tedavisi", en: "Cavity treatment", de: "Kariesbehandlung" } },
+  { id: "porcelain", before: `${dir}/porcelain_before.webp`, after: `${dir}/porcelain_after.webp`, title: { tr: "Porselen Kaplama", en: "Porcelain crowns", de: "Porzellankronen" } },
+  { id: "zirconium", before: `${dir}/zirconium_before.webp`, after: `${dir}/zirconium_after.webp`, title: { tr: "Zirkonyum Kaplama", en: "Zirconia crowns", de: "Zirkonkronen" } },
+  { id: "toothgem", before: `${dir}/toothgem_before.webp`, after: `${dir}/toothgem_after.webp`, title: { tr: "Diş Pırlantası", en: "Tooth gem", de: "Zahnschmuck" } },
 ];
