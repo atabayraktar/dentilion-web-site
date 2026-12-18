@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { faq } from "@/content/faq";
 import { home } from "@/content/home";
-import { businessLd, pageMeta, websiteLd } from "@/lib/seo";
+import { businessLd, homeDescription, pageMeta, websiteLd } from "@/lib/seo";
 import { isLocale } from "@/lib/i18n";
 import Hero from "@/components/home/Hero";
 import ServicesList from "@/components/home/ServicesList";
@@ -14,7 +14,7 @@ import DesktopFx from "@/components/DesktopFx";
 export async function generateMetadata({ params }: PageProps<"/[locale]">): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
-  return pageMeta(locale, "/", home[locale].hero.title, home[locale].hero.text);
+  return pageMeta(locale, "/", home[locale].hero.title, homeDescription[locale]);
 }
 
 export default async function HomePage({ params }: PageProps<"/[locale]">) {

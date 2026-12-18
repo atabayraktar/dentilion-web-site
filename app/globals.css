@@ -514,4 +514,4 @@ html { overflow-y: scroll; } /* scrollbar always visible; scroll blocked while d
 @media (max-height: 500px) and (orientation: landscape) { .team-grid-compact { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
 /* made-by-ata: darker glow on the light theme */
-:root:not([data-theme="dark"]) { --ata-glow: #7b2cbf; --ata-shadow: 0 0 6px rgb(157 78 221 / 0.55), 0 0 16px rgb(157 78 221 / 0.35); }
+:root:not([data-theme="dark"]) { --ata-ink: #000; --ata-glow: #7b2cbf; --ata-shadow: 0 0 6px rgb(157 78 221 / 0.55), 0 0 16px rgb(157 78 221 / 0.35); }

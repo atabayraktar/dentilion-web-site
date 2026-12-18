@@ -5,9 +5,15 @@ import { localePath, locales, type Locale } from "@/lib/i18n";
 export const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://canakkaledis.net";
 
 export const homeTitle: Record<Locale, string> = {
-  tr: `${site.name} Diş Kliniği`,
-  en: `${site.name} Dental Clinic`,
-  de: `${site.name} Zahnklinik`,
+  tr: `Çanakkale Diş Kliniği | ${site.name}`,
+  en: `Dentist in Çanakkale | ${site.name}`,
+  de: `Zahnarzt in Çanakkale | ${site.name}`,
+};
+
+export const homeDescription: Record<Locale, string> = {
+  tr: `Çanakkale Merkez'de diş kliniği: implant, ortodonti, şeffaf plak, diş beyazlatma ve çocuk diş hekimliği. ${site.name}, Esenler Mah. Randevu: ${site.phone.display}`,
+  en: `Dental clinic in central Çanakkale: implants, orthodontics, clear aligners, whitening and children's dentistry. Book at ${site.name}: ${site.phone.display}`,
+  de: `Zahnklinik im Zentrum von Çanakkale: Implantate, Kieferorthopädie, Aligner, Bleaching und Kinderzahnheilkunde. ${site.name}: ${site.phone.display}`,
 };
 
 const clamp = (s: string, n = 160) => (s.length <= n ? s : s.slice(0, n - 1).replace(/\s+\S*$/, "") + "…");

@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/hizmetle
   const { locale, slug } = await params;
   const service = find(slug);
   if (!isLocale(locale) || !service) return {};
-  return pageMeta(locale, servicePath(slug), service.title[locale], service.body![locale][0]);
+  return pageMeta(locale, servicePath(slug), `${service.title[locale]} Çanakkale`, service.body![locale][0]);
 }
 
 export default async function Page({ params }: PageProps<"/[locale]/hizmetler/[slug]">) {
