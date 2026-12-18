@@ -1,44 +1,44 @@
 # Dentilion
 
-Çanakkale'deki Dentilion Ağız ve Diş Sağlığı Polikliniği'nin web sitesi. Eski WordPress sitesini baştan tasarlayıp yeniden yazdım.
+Website for Dentilion, a dental clinic in Çanakkale, Turkey. I redesigned and rebuilt their old WordPress site from scratch.
 
-**Canlı:** https://canakkaledis.net
+**Live:** https://canakkaledis.net
 
-## Nasıl yaptım
+## How I built it
 
-1. **Layout:** Önce sitenin tasarım iskeletini çıkardım.
-2. **Pipeline:** Layout'u ve tasarım detaylarını kendi Claude Code pipeline'ıma verdim. Planlama, geliştirme, QA ve tasarım eleştirisi ayrı ajanlarda dönüyor.
-3. **Taste:** Geçmiş işlerimden çıkan zevk profili ve kurallar tasarıma yön verdi.
-4. **Feedback turları:** Çıkanı masaüstü, tablet ve mobilde inceleyip tur tur düzelttim.
+1. **Layout:** I started by sketching the design layout of the site.
+2. **Pipeline:** I fed the layout and design details into my own Claude Code pipeline, where separate agents handle planning, development, QA and design critique.
+3. **Taste:** A taste profile and rules drawn from my past work steered the design.
+4. **Feedback rounds:** I reviewed the result on desktop, tablet and mobile and polished it round by round.
 
-İçerik (hizmetler, blog, SSS) eski siteden taşındı, arayüz sıfırdan yazıldı.
+The content (services, blog, FAQ) was carried over from the old site; the UI is all new.
 
-## Eskisine göre ne değişti
+## What changed
 
-- Yeni renk paleti, tipografi ve animasyonlu hero
-- Açık / koyu tema
-- TR, EN, DE dil desteği
-- Randevu penceresi, mobilde sabit iletişim butonları, "şu an açık" rozeti
-- Gerçek hasta fotoğraflarıyla sürüklemeli önce/sonra galerisi
-- SEO: sitemap, yapılandırılmış veri, `llms.txt`, eski adreslerden 301 yönlendirmeleri
+- New color palette, typography and an animated hero
+- Light and dark theme
+- Turkish, English and German
+- Booking modal, sticky contact buttons on mobile, "open now" badge
+- Draggable before/after gallery with real patient photos
+- SEO: sitemap, structured data, `llms.txt`, 301 redirects from the old URLs
 
 ## Tech stack
 
 | | |
 |---|---|
 | Framework | Next.js 16 (App Router), React 19 |
-| Dil | TypeScript |
-| Stil | Tailwind CSS 4 |
-| Hosting | Firebase Hosting (statik export) |
-| Araçlar | Claude Code + kendi ajan pipeline'ım |
+| Language | TypeScript |
+| Styling | Tailwind CSS 4 |
+| Hosting | Firebase Hosting (static export) |
+| Tooling | Claude Code + my own agent pipeline |
 
-## Çalıştırma
+## Running it
 
 ```bash
 npm install
 npm run dev              # http://localhost:3000
-npm run build:firebase   # statik çıktı: out/
+npm run build:firebase   # static output: out/
 npm run deploy:firebase
 ```
 
-İçerik `content/`, bileşenler `components/`, sayfalar `app/[locale]/` altında.
+Content lives in `content/`, components in `components/`, pages in `app/[locale]/`.
